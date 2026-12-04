@@ -1,14 +1,13 @@
-# Creates the Hypernote desktop shortcut and stamps its AppUserModelID so a
+# Creates Hypernote.lnk next to this script and stamps its AppUserModelID so a
 # pinned taskbar icon matches the running window's identity (the app itself
 # sets the same ID via SetCurrentProcessExplicitAppUserModelID at startup).
 $ws = New-Object -ComObject WScript.Shell
-$desktop = [System.Environment]::GetFolderPath("Desktop")
-$lnk = "$desktop\Hypernote.lnk"
+$lnk = "$PSScriptRoot\Hypernote.lnk"
 $sc = $ws.CreateShortcut($lnk)
 $sc.TargetPath = (Get-Command pythonw).Source
-$sc.Arguments = "C:\Users\JoshWooten\Documents\REPOS\PORTAL\.hyperspace\.hypernote\hypernote.py"
-$sc.WorkingDirectory = "C:\Users\JoshWooten\Documents\REPOS\PORTAL\.hyperspace\.hypernote"
-$sc.IconLocation = "C:\Users\JoshWooten\Documents\REPOS\PORTAL\.hyperspace\.hypernote\assets\hypernote.ico,0"
+$sc.Arguments = "`"$PSScriptRoot\hypernote.py`""
+$sc.WorkingDirectory = $PSScriptRoot
+$sc.IconLocation = "$PSScriptRoot\assets\hypernote.ico,0"
 $sc.Save()
 [System.Runtime.InteropServices.Marshal]::ReleaseComObject($sc) | Out-Null
 [System.Runtime.InteropServices.Marshal]::ReleaseComObject($ws) | Out-Null

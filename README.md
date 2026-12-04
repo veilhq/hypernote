@@ -50,7 +50,7 @@ pythonw hypernote.py
 
 `hypernote.py` runs `build.py` on launch, so edits to `assets/` are always reflected. To rebuild by hand, run `python build.py`.
 
-For a desktop shortcut with a matching taskbar identity, run `create-shortcut.ps1` from PowerShell. The AppUserModelID step needs `pywin32`; without it the shortcut still works and the running window groups under its own ID.
+For a shortcut with a matching taskbar identity, run `create-shortcut.ps1` from PowerShell. It writes `Hypernote.lnk` in this folder, the same shortcut the launcher row uses. The AppUserModelID step needs `pywin32`; without it the shortcut still works and the running window groups under its own ID.
 
 ## Installation
 
@@ -73,7 +73,7 @@ Folder structure and per-level ordering are kept in `notes/.hypernote-tree.json`
 |-- hypernote.py           # PyWebView entrypoint and the JS bridge API (HypernoteAPI)
 |-- build.py               # Concatenates Hyperkit + app CSS/JS into generated_html.py
 |-- requirements.txt
-|-- create-shortcut.ps1    # Builds the desktop shortcut and stamps its AppUserModelID
+|-- create-shortcut.ps1    # Builds Hypernote.lnk in this folder and stamps its AppUserModelID
 `-- assets/
     |-- shell.html         # HTML shell with {{CSS}}, {{JS_BLOCKS}}, {{LOGO_SVG}} placeholders
     |-- css/               # App-local styles; primitives come from Hyperkit

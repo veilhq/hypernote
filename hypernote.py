@@ -41,6 +41,7 @@ ICON_FILE = HYPERNOTE_DIR / "assets" / "hypernote.ico"
 sys.path.insert(0, str(HYPERSPACE_ROOT / ".hyperkit" / "python"))
 from hyper_logging import setup_logger  # noqa: E402
 from window_chrome import apply_window_chrome  # noqa: E402
+import run_state  # noqa: E402
 
 logger = setup_logger("hypernote")
 
@@ -732,13 +733,7 @@ def main():
     args = _parse_args(sys.argv[1:])
     LAUNCH_CONTEXT["template"] = args.template
     LAUNCH_CONTEXT["dir"] = args.dir.replace("\\", "/").strip("/")
-    # Set a unique AppUserModelID so Windows treats this as a distinct taskbar
-    # entry, separate from Hypervisor and other pythonw-hosted ecosystem apps.
-    import ctypes
-    try:
-        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Hyper.Hypernote")
-    except Exception:
-        pass
+    run_state.set_app_id("hypernote")
 
     logger.info("hypernote starting")
     NOTES_DIR.mkdir(parents=True, exist_ok=True)
@@ -755,6 +750,7 @@ def main():
         min_size=(720, 480),
         background_color="#030305",
     )
+    run_state.register("hypernote", window, logger)
 
     def on_start():
         time.sleep(0.5)
